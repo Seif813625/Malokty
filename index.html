@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity For Malak | Powered by Seif</title>
+    
+    <style>
+        /* تعريف الألوان الأساسية - ستايل نيون هادئ */
+        :root {
+            --p: #ff4d94; /* بينك غامق منور */
+            --s: #ff85a2; /* بينك فاتح للرسائل */
+            --bg: #050505; /* أسود عميق للخلفية */
+            --g: rgba(255, 255, 255, 0.03); /* برواز زجاجي شفاف */
+        }
+
+        /* تنسيقات عامة للموقع */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* منع تحديد النص */
+        }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* البرواز الزجاجي للرسالة الرومانسية - البرواز اللي طلبت تعديله */
+        .glass-card {
+            background: var(--g);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 60px 15px; /* مسافة من فوق ومن الجوانب */
+            min-height: 120px; /* طول مناسب عشان الكلام يظهر */
+            position: relative;
+            z-index: 10;
+        }
+
+        /* تنسيق الكلام الرومانسي اللي هيتكتب جوه البرواز */
+        #txt-target {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--s);
+            font-weight: bold;
+        }
+
+        /* معرض الصور - صور رومانسية حقيقية */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 15px;
+            margin-bottom: 50px;
+        }
+
+        .img-box {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 77, 148, 0.2);
+            transition: 0.4s;
+        }
+
+        .img-box:hover {
+            border-color: var(--p);
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(255, 77, 148, 0.5);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* لملء المربع بالصورة */
+        }
+
+        /* الزرار النيون - "اضغطي هنا" */
+        .btn-love {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--p);
+            color: var(--p);
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 15px var(--p);
+            margin-bottom: 50px;
+        }
+
+        .btn-love:hover {
+            background: var(--p);
+            color: #000;
+            box-shadow: 0 0 30px var(--p);
+        }
+
+        /* تأثير القلوب المتطايرة في الخلفية */
+        .h {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* تصميم الـ Alert المخصص (لما تدوس على الزرار) */
+        .custom-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(10, 10, 10, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--p);
+            z-index: 9999;
+            box-shadow: 0 0 50px var(--p);
+        }
+        
+        .custom-alert h2 { color: var(--p); font-size: 2.5rem; margin-bottom: 20px; }
+        .custom-alert button { 
+            padding: 10px 25px; background: transparent; color: white; 
+            border: 1px solid white; border-radius: 5px; cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <h1 style="color:var(--p); font-size:2rem; margin-bottom:15px;">إلى ملك</h1>
+        <div id="txt-target"></div>
+    </div>
+
+    <div class="gallery">
+        <div class="img-box">
+            <img src="https://images.unsplash.com/photo-1516589174184-c68526671ee6" alt="Love 1">
+        </div>
+        <div class="img-box">
+            <img src="https://images.unsplash.com/photo-1518199266791-c3796d465192" alt="Love 2">
+        </div>
+        <div class="img-box">
+            <img src="https://images.unsplash.com/photo-1531591022136-eb8b0da1e6d0" alt="Love 3">
+        </div>
+    </div>
+
+    <div>
+        <button class="btn-love" id="btn-main">اضغطي هنا</button>
+    </div>
+
+    <footer style="margin:20px; color:#444; font-size:0.8rem;">
+        MADE WITH ❤️ BY SEIF | V3.0
+    </footer>
+
+    <div class="custom-alert" id="love-alert">
+        <h2>بحبك يا ملك! ❤️</h2>
+        <button onclick="closeAlert()">شكراً سيف</button>
+    </div>
+
+    <script>
+        // 1. الرسالة الرومانسية بالعربي - اكتب اللي انت عايزه هنا
+        const msgText = "أنتِ النور في عالمي المظلم، والسبب في ابتسامتي.. يا ملك، أنتِ كل شيء بالنسبة لي. ✨❤️";
+        let charI = 0;
+        const target = document.getElementById("txt-target");
+
+        // وظيفة الكتابة الآلية
+        function startTyping() {
+            if (charI < msgText.length) {
+                target.innerHTML += msgText.charAt(charI);
+                charI++;
+                setTimeout(startTyping, 70); // سرعة الكتابة (ميللي ثانية)
+            }
+        }
+
+        // 2. نظام القلوب المتساقطة
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('h');
+            h.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            h.style.opacity = Math.random();
+            document.body.appendChild(h);
+
+            // مسح القلب بعد انتهاء الأنميشن عشان الموقع ما يهنجش
+            setTimeout(() => { h.remove(); }, 5000);
+        }
+
+        // 3. تشغيل الزرار وتخصيص الـ Alert
+        const btn = document.getElementById("btn-main");
+        const alertBox = document.getElementById("love-alert");
+
+        btn.addEventListener("click", () => {
+            alertBox.style.display = "block";
+        });
+
+        function closeAlert() {
+            alertBox.style.display = "none";
+        }
+
+        // تشغيل كل الأنظمة أول ما الصفحة تفتح
+        window.onload = () => {
+            startTyping(); // بدء الكتابة الرومانسية
+            setInterval(createHeart, 300); // بدء تساقط القلوب
+        };
+    </script>
+</body>
+</html>
